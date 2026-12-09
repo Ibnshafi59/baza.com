@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAZA.COM | বাংলাদেশের বিশ্বস্ত অনলাইন শপ</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Hind Siliguri for clean English + Bengali rendering -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            900: '#7c2d12',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-slate-900 text-white text-xs sm:text-sm py-2 px-4 text-center">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1">
+            <p class="font-medium">🎉 সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা! <span class="text-brand-400 font-semibold">২,০০০৳+ অর্ডারে ফ্রি ডেলিভারি</span></p>
+            <div class="hidden sm:flex items-center gap-4 text-slate-300 text-xs">
+                <span class="flex items-center gap-1"><i data-lucide="phone" class="w-3.5 h-3.5 text-brand-400"></i> হটলাইন: 09612-BAZACOM</span>
+                <span>|</span>
+                <span>24/7 কাস্টমার সাপোর্ট</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Main Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+                
+                <!-- Brand Logo -->
+                <a href="#" onclick="resetFilters(event)" class="flex items-center gap-2.5 shrink-0 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                        <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">BAZA<span class="text-brand-600">.COM</span></span>
+                        <span class="block text-[10px] sm:text-xs font-medium text-slate-500 -mt-1">আপনার প্রতিদিনের বাজার</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-xl mx-4">
+                    <div class="relative w-full">
+                        <input 
+                            type="text" 
+                            id="desktopSearchInput"
+                            oninput="handleSearch(this.value)"
+                            placeholder="পণ্য খুঁজুন... (যেমন: স্মার্টওয়াচ, পাঞ্জাবি, চাল, হেডফোন)" 
+                            class="w-full pl-4 pr-12 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm transition-all"
+                        >
+                        <button onclick="triggerSearchFocus()" class="absolute right-1.5 top-1.5 bottom-1.5 px-3.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg flex items-center justify-center transition-colors">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Action Buttons -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Wishlist Button (Visual counter) -->
+                    <button onclick="showToast('উইশলিস্ট ফিচার শীঘ্রই আসছে! ❤️')" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl text-slate-600 hover:text-brand-600 hover:bg-brand-50 transition-colors text-sm font-medium">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                        <span class="hidden lg:inline">পছন্দ</span>
+                    </button>
+
+                    <!-- Cart Drawer Trigger -->
+                    <button onclick="toggleCart(true)" class="relative flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-medium text-sm transition-all shadow-sm active:scale-95">
+                        <i data-lucide="shopping-cart" class="w-5 h-5 text-brand-400"></i>
+                        <span class="hidden sm:inline">কার্ট</span>
+                        <span id="headerCartCount" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold bg-brand-600 text-white rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar -->
+            <div class="pb-3 md:hidden">
+                <div class="relative w-full">
+                    <input 
+                        type="text" 
+                        id="mobileSearchInput"
+                        oninput="handleSearch(this.value)"
+                        placeholder="BAZA.COM-এ পণ্য খুঁজুন..." 
+                        class="w-full pl-4 pr-10 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm"
+                    >
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-3"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-slate-900 via-slate-800 to-brand-900 text-white shadow-xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+                <div class="p-6 sm:p-10 lg:p-12 lg:col-span-7 space-y-5 z-10">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-500/20 text-brand-300 border border-brand-500/30">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> মেগা ফেস্টিভ্যাল অফার ২০২৬
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+                        সেরা মানের পণ্য, এখন আপনার হাতের মুঠোয় <span class="text-brand-400">BAZA.COM</span>-এ
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
+                        ইলেকট্রনিক্স, ফ্যাশন, গ্রোসারি এবং হোম অ্যাপ্লায়েন্স—সবকিছু পাচ্ছেন অরিজিনাল ওয়ারেন্টি ও দ্রুত হোম ডেলিভারির নিশ্চয়তায়।
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#productsSection" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-brand-600/30 transition-all flex items-center gap-2">
+                            এখনই কিনুন <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <button onclick="filterByCategory('Electronics')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-sm sm:text-base backdrop-blur-sm transition-all">
+                            ফ্ল্যাশ ডিল দেখুন
+                        </button>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 relative h-56 sm:h-72 lg:h-full min-h-[260px] flex items-center justify-center p-6">
+                    <div class="w-full h-full rounded-2xl overflow-hidden shadow-2xl border border-white/10 relative">
+                        <img 
+                            src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.src='https://placehold.co/800x600/1e293b/f97316?text=BAZA.COM+Mega+Sale'"
+                            alt="BAZA.COM Online Shopping" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute bottom-3 left-3 right-3 bg-slate-900/85 backdrop-blur-md p-3 rounded-xl border border-white/10 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-slate-400">বিশেষ ছাড়</p>
+                                <p class="text-sm font-bold text-white">সর্বোচ্চ ৪০% পর্যন্ত ডিসকাউন্ট</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-brand-600 text-xs font-bold">baza.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 flex items-center gap-3 shadow-sm">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="truck" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-800">দ্রুত হোম ডেলিভারি</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-500">ঢাকায় ২৪ ঘণ্টা, সারাদেশে ৪৮ ঘণ্টা</p>
+                </div>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 flex items-center gap-3 shadow-sm">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-800">১০০% অরিজিনাল পণ্য</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-500">অফিসিয়াল ব্র্যান্ড ওয়ারেন্টি সহ</p>
+                </div>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 flex items-center gap-3 shadow-sm">
+                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="banknote" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-800">ক্যাশ অন ডেলিভারি</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-500">পণ্য হাতে পেয়ে টাকা পরিশোধ</p>
+                </div>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 flex items-center gap-3 shadow-sm">
+                <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-800">৭ দিনে সহজ রিটার্ন</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-500">কোনো ঝামেলা ছাড়াই এক্সচেঞ্জ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Storefront: Category Filter + Product Grid -->
+    <main id="productsSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+        
+        <!-- Section Header & Category Filter Pills -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">জনপ্রিয় পণ্যসমূহ</h2>
+                <p class="text-sm text-slate-500 mt-0.5">আপনার পছন্দের ক্যাটাগরি বেছে নিয়ে কেনাকাটা শুরু করুন</p>
+            </div>
+
+            <!-- Sort Dropdown -->
+            <div class="flex items-center gap-2 self-start md:self-auto">
+                <label for="sortSelect" class="text-xs sm:text-sm font-medium text-slate-600">সাজান:</label>
+                <select id="sortSelect" onchange="handleSort(this.value)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <option value="featured">জনপ্রিয়তা অনুযায়ী</option>
+                    <option value="price-low">কম দাম থেকে বেশি</option>
+                    <option value="price-high">বেশি দাম থেকে কম</option>
+                    <option value="rating">সেরা রেটিং</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Category Tabs (Horizontal scrollable on mobile) -->
+        <div id="categoryTabs" class="flex items-center gap-2.5 overflow-x-auto pb-3 mb-6 no-scrollbar">
+            <button onclick="filterByCategory('All')" data-category="All" class="category-btn active px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-brand-600 text-white shadow-sm">
+                সব পণ্য (All)
+            </button>
+            <button onclick="filterByCategory('Electronics')" data-category="Electronics" class="category-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200 hover:border-brand-400">
+                📱 ইলেকট্রনিক্স
+            </button>
+            <button onclick="filterByCategory('Fashion')" data-category="Fashion" class="category-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200 hover:border-brand-400">
+                👕 ফ্যাশন ও লাইফস্টাইল
+            </button>
+            <button onclick="filterByCategory('Groceries')" data-category="Groceries" class="category-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200 hover:border-brand-400">
+                🛒 গ্রোসারি ও বাজার
+            </button>
+            <button onclick="filterByCategory('Home & Living')" data-category="Home & Living" class="category-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200 hover:border-brand-400">
+                🏠 হোম ও লিভিং
+            </button>
+        </div>
+
+        <!-- Active Filter / Search Status -->
+        <div id="filterStatus" class="hidden mb-4 flex items-center justify-between bg-brand-50 border border-brand-200 px-4 py-2.5 rounded-xl text-sm">
+            <span id="filterStatusText" class="text-brand-900 font-medium"></span>
+            <button onclick="resetFilters()" class="text-brand-700 hover:text-brand-900 font-bold underline text-xs">সব রিসেট করুন</button>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            <!-- Product cards will be dynamically rendered here via JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200 mt-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-4">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800">দুঃখিত, কোনো পণ্য পাওয়া যায়নি!</h3>
+            <p class="text-sm text-slate-500 mt-1 mb-5">অন্য কোনো নাম দিয়ে খুঁজুন অথবা সব ক্যাটাগরি দেখুন।</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white font-semibold text-sm hover:bg-brand-700 transition-colors">
+                সব পণ্য দেখুন
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 pt-12 pb-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+                <!-- Brand Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center text-white">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white">BAZA<span class="text-brand-500">.COM</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        BAZA.COM বাংলাদেশের একটি আধুনিক ও বিশ্বস্ত ই-কমার্স মার্কেটপ্লেস। ঘরে বসেই সেরা মানের পণ্য অর্ডার করুন নিশ্চিন্তে।
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs font-semibold text-emerald-400">bKash</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs font-semibold text-orange-400">Nagad</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs font-semibold text-sky-400">COD</span>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">ক্যাটাগরি</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><button onclick="filterByCategory('Electronics')" class="hover:text-brand-400 transition-colors">ইলেকট্রনিক্স ও গ্যাজেট</button></li>
+                        <li><button onclick="filterByCategory('Fashion')" class="hover:text-brand-400 transition-colors">ফ্যাশন ও লাইফস্টাইল</button></li>
+                        <li><button onclick="filterByCategory('Groceries')" class="hover:text-brand-400 transition-colors">নিত্যপ্রয়োজনীয় গ্রোসারি</button></li>
+                        <li><button onclick="filterByCategory('Home & Living')" class="hover:text-brand-400 transition-colors">হোম ও কিচেন</button></li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">কাস্টমার কেয়ার</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#productsSection" class="hover:text-brand-400 transition-colors">কিভাবে অর্ডার করবেন</a></li>
+                        <li><a href="#productsSection" class="hover:text-brand-400 transition-colors">রিটার্ন ও রিফান্ড পলিসি</a></li>
+                        <li><a href="#productsSection" class="hover:text-brand-400 transition-colors">ডেলিভারি চার্জ ও সময়সীমা</a></li>
+                        <li><a href="#productsSection" class="hover:text-brand-400 transition-colors">প্রাইভেসি পলিসি</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">যোগাযোগ</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-brand-500 shrink-0 mt-1"></i>
+                            <span>হাউস ২৪, রোড ১২, বনানী / কুমিল্লা ও ঢাকা, বাংলাদেশ</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone-call" class="w-4 h-4 text-brand-500 shrink-0"></i>
+                            <span>+880 1700-000000</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-brand-500 shrink-0"></i>
+                            <span>support@baza.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 BAZA.COM — সর্বস্বত্ব সংরক্ষিত।</p>
+                <p>Built with ❤️ for Bangladesh E-Commerce</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide-out Shopping Cart Drawer -->
+    <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-600"></i>
+                <h3 class="text-lg font-extrabold text-slate-900">আপনার শপিং কার্ট</h3>
+                <span id="drawerCartCount" class="px-2 py-0.5 text-xs font-bold bg-brand-100 text-brand-700 rounded-full">0 টি পণ্য</span>
+            </div>
+            <button onclick="toggleCart(false)" class="p-2 rounded-xl text-slate-500 hover:bg-slate-200 hover:text-slate-800 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Cart items injected via JS -->
+        </div>
+
+        <!-- Drawer Footer / Summary -->
+        <div id="cartFooter" class="p-5 border-t border-slate-200 bg-slate-50 space-y-4">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-slate-600">
+                    <span>সাবটোটাল:</span>
+                    <span id="cartSubtotal" class="font-semibold text-slate-800">৳ 0</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                    <span>ডেলিভারি চার্জ:</span>
+                    <span id="cartDelivery" class="font-semibold text-emerald-600">৳ 60</span>
+                </div>
+                <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+                    <span>সর্বমোট (Total):</span>
+                    <span id="cartTotal" class="text-brand-600">৳ 0</span>
+                </div>
+            </div>
+            <button onclick="openCheckoutModal()" class="w-full py-3.5 px-5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-brand-600/25 transition-all flex items-center justify-center gap-2">
+                অর্ডার কনফার্ম করুন <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 animate-fade-in">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-400"></i>
+                    <h3 class="font-bold text-lg">চেকআউট — BAZA.COM</h3>
+                </div>
+                <button onclick="closeCheckoutModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Checkout Form -->
+            <form id="checkoutForm" onsubmit="submitOrder(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">আপনার পূর্ণ নাম *</label>
+                    <input type="text" id="custName" required placeholder="যেমন: তানভীর আহমেদ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">মোবাইল নম্বর *</label>
+                        <input type="tel" id="custPhone" required placeholder="017XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">জেলা / শহর *</label>
+                        <select id="custCity" onchange="updateCheckoutDelivery()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="dhaka">ঢাকা সিটি (ডেলিভারি ৳60)</option>
+                            <option value="outside">ঢাকার বাইরে / সারাদেশ (ডেলিভারি ৳120)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">বিস্তারিত ঠিকানা *</label>
+                    <textarea id="custAddress" required rows="2" placeholder="বাসা নং, রোড নং, এলাকা, থানা..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">পেমেন্ট মেথড বেছে নিন</label>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="paymentMethod" value="Cash on Delivery" checked class="peer sr-only">
+                            <div class="p-2.5 rounded-xl border border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50 text-center transition-all">
+                                <p class="text-xs font-bold text-slate-800">ক্যাশ অন</p>
+                                <p class="text-[10px] text-slate-500">হাতে পেয়ে টাকা</p>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="paymentMethod" value="bKash" class="peer sr-only">
+                            <div class="p-2.5 rounded-xl border border-slate-200 peer-checked:border-pink-600 peer-checked:bg-pink-50 text-center transition-all">
+                                <p class="text-xs font-bold text-pink-600">bKash</p>
+                                <p class="text-[10px] text-slate-500">বিকাশ পেমেন্ট</p>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="paymentMethod" value="Nagad" class="peer sr-only">
+                            <div class="p-2.5 rounded-xl border border-slate-200 peer-checked:border-orange-600 peer-checked:bg-orange-50 text-center transition-all">
+                                <p class="text-xs font-bold text-orange-600">Nagad</p>
+                                <p class="text-[10px] text-slate-500">নগদ পেমেন্ট</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Order Summary Box -->
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1 text-sm">
+                    <div class="flex justify-between text-slate-600">
+                        <span>পণ্যের মূল্য:</span>
+                        <span id="modalSubtotal" class="font-semibold">৳ 0</span>
+                    </div>
+                    <div class="flex justify-between text-slate-600">
+                        <span>ডেলিভারি চার্জ:</span>
+                        <span id="modalDelivery" class="font-semibold">৳ 60</span>
+                    </div>
+                    <div class="flex justify-between font-extrabold text-slate-900 text-base pt-1.5 border-t border-slate-200">
+                        <span>সর্বমোট পরিশোধযোগ্য:</span>
+                        <span id="modalGrandTotal" class="text-brand-600">৳ 0</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-brand-600/25 transition-all">
+                    অর্ডার প্লেস করুন
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border border-slate-200">
+            <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
+                <i data-lucide="check" class="w-9 h-9"></i>
+            </div>
+            <h3 class="text-2xl font-extrabold text-slate-900">ধন্যবাদ! অর্ডার সফল হয়েছে</h3>
+            <p class="text-sm text-slate-600 mt-2">
+                আপনার অর্ডারটি <span class="font-bold text-brand-600">BAZA.COM</span>-এ গৃহীত হয়েছে। আমাদের প্রতিনিধি শীঘ্রই আপনার সাথে যোগাযোগ করবেন।
+            </p>
+            <div id="orderReceiptDetails" class="mt-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-left text-xs space-y-1 text-slate-700">
+                <!-- Receipt summary injected via JS -->
+            </div>
+            <button onclick="closeSuccessModal()" class="mt-6 w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors">
+                আরও কেনাকাটা করুন
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-900 text-white text-sm font-medium shadow-xl border border-slate-700">
+        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="toastMessage">পণ্য কার্টে যোগ করা হয়েছে!</span>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // ==========================================
+        // 1. PRODUCT CATALOG DATA (BAZA.COM)
+        // ==========================================
+        const products = [
+            {
+                id: 1,
+                name: "স্মার্ট ওয়াচ আল্ট্রা প্রো (AMOLED ডিসপ্লে)",
+                category: "Electronics",
+                categoryBn: "ইলেকট্রনিক্স",
+                price: 2450,
+                oldPrice: 3200,
+                rating: 4.9,
+                reviews: 142,
+                badge: "বেস্টসেলার",
+                image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 2,
+                name: "প্রিমিয়াম কটন এমব্রয়ডারি পাঞ্জাবি",
+                category: "Fashion",
+                categoryBn: "ফ্যাশন",
+                price: 1650,
+                oldPrice: 2200,
+                rating: 4.8,
+                reviews: 98,
+                badge: "নতুন কালেকশন",
+                image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 3,
+                name: "প্রিমিয়াম দিনাজপুরী নাজিরশাইল চাল (৫ কেজি)",
+                category: "Groceries",
+                categoryBn: "গ্রোসারি",
+                price: 460,
+                oldPrice: 510,
+                rating: 4.7,
+                reviews: 215,
+                badge: "ফ্রেশ স্টক",
+                image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 4,
+                name: "ওয়্যারলেস নয়েজ ক্যানসেলিং হেডফোন",
+                category: "Electronics",
+                categoryBn: "ইলেকট্রনিক্স",
+                price: 3150,
+                oldPrice: 4000,
+                rating: 4.8,
+                reviews: 84,
+                badge: "-২১% ছাড়",
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 5,
+                name: "আধুনিক সিরামিক ডিনার সেট (১৬ পিস)",
+                category: "Home & Living",
+                categoryBn: "হোম ও লিভিং",
+                price: 2890,
+                oldPrice: 3500,
+                rating: 4.9,
+                reviews: 63,
+                badge: "জনপ্রিয়",
+                image: "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 6,
+                name: "সুন্দরবনের খাঁটি মধু (১ কেজি জার)",
+                category: "Groceries",
+                categoryBn: "গ্রোসারি",
+                price: 850,
+                oldPrice: 1050,
+                rating: 5.0,
+                reviews: 310,
+                badge: "১০০% খাঁটি",
+                image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 7,
+                name: "লেদার ক্রসবডি লেডিস হ্যান্ডব্যাগ",
+                category: "Fashion",
+                categoryBn: "ফ্যাশন",
+                price: 1490,
+                oldPrice: 1950,
+                rating: 4.7,
+                reviews: 76,
+                badge: "ট্রেন্ডিং",
+                image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 8,
+                name: "ইলেকট্রিক রাইস কুকার (২.৮ লিটার)",
+                category: "Home & Living",
+                categoryBn: "হোম ও লিভিং",
+                price: 2650,
+                oldPrice: 3100,
+                rating: 4.6,
+                reviews: 112,
+                badge: "২ বছর ওয়ারেন্টি",
+                image: "https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        // ==========================================
+        // 2. APPLICATION STATE
+        // ==========================================
+        let state = {
+            selectedCategory: 'All',
+            searchQuery: '',
+            sortBy: 'featured',
+            cart: JSON.parse(localStorage.getItem('bazacom_cart')) || []
+        };
+
+        // ==========================================
+        // 3. INITIALIZATION
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+            lucide.createIcons();
+        });
+
+        // ==========================================
+        // 4. PRODUCT FILTERING, SEARCH & RENDERING
+        // ==========================================
+        function filterByCategory(category) {
+            state.selectedCategory = category;
+
+            // Update active button styles
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.className = 'category-btn active px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-brand-600 text-white shadow-sm';
+                } else {
+                    btn.className = 'category-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-700 border border-slate-200 hover:border-brand-400';
+                }
+            });
+
+            renderProducts();
+        }
+
+        function handleSearch(query) {
+            state.searchQuery = query.trim().toLowerCase();
+            // Keep desktop and mobile inputs synced
+            const desktopInput = document.getElementById('desktopSearchInput');
+            const mobileInput = document.getElementById('mobileSearchInput');
+            if (desktopInput && desktopInput.value.toLowerCase() !== state.searchQuery) desktopInput.value = query;
+            if (mobileInput && mobileInput.value.toLowerCase() !== state.searchQuery) mobileInput.value = query;
+
+            renderProducts();
+        }
+
+        function triggerSearchFocus() {
+            document.getElementById('productsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleSort(sortValue) {
+            state.sortBy = sortValue;
+            renderProducts();
+        }
+
+        function resetFilters(event) {
+            if (event) event.preventDefault();
+            state.selectedCategory = 'All';
+            state.searchQuery = '';
+            state.sortBy = 'featured';
+            document.getElementById('desktopSearchInput').value = '';
+            document.getElementById('mobileSearchInput').value = '';
+            document.getElementById('sortSelect').value = 'featured';
+            filterByCategory('All');
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const filterStatus = document.getElementById('filterStatus');
+            const filterStatusText = document.getElementById('filterStatusText');
+
+            // Filter products
+            let filtered = products.filter(p => {
+                const matchesCategory = state.selectedCategory === 'All' || p.category === state.selectedCategory;
+                const matchesSearch = p.name.toLowerCase().includes(state.searchQuery) ||
+                                      p.category.toLowerCase().includes(state.searchQuery) ||
+                                      p.categoryBn.toLowerCase().includes(state.searchQuery);
+                return matchesCategory && matchesSearch;
+            });
+
+            // Sort products
+            if (state.sortBy === 'price-low') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (state.sortBy === 'price-high') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (state.sortBy === 'rating') {
+                filtered.sort((a, b) => b.rating - a.rating);
+            }
+
+            // Show/hide filter status banner
+            if (state.selectedCategory !== 'All' || state.searchQuery !== '') {
+                filterStatus.classList.remove('hidden');
+                filterStatusText.textContent = `ফলাফল: ${filtered.length} টি পণ্য পাওয়া গেছে ${state.selectedCategory !== 'All' ? `(${state.selectedCategory})` : ''}`;
+            } else {
+                filterStatus.classList.add('hidden');
+            }
+
+            // Toggle empty state
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            // Build HTML cards
+            grid.innerHTML = filtered.map(product => {
+                const discountPercent = Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100);
+                return `
+                    <div class="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <!-- Image Wrapper -->
+                        <div class="relative aspect-4/3 bg-slate-100 overflow-hidden">
+                            <img 
+                                src="${product.image}" 
+                                alt="${product.name}"
+                                onerror="this.src='https://placehold.co/600x450/f1f5f9/475569?text=BAZA.COM'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-900/85 text-white text-[11px] font-bold backdrop-blur-xs">
+                                ${product.badge}
+                            </span>
+                            <span class="absolute top-3 right-3 px-2 py-1 rounded-lg bg-brand-600 text-white text-[11px] font-bold">
+                                -${discountPercent}%
+                            </span>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5">
+                                    <span class="font-medium text-brand-600">${product.categoryBn}</span>
+                                    <span class="flex items-center gap-1 font-semibold text-amber-500">
+                                        ★ ${product.rating} <span class="text-slate-400 font-normal">(${product.reviews})</span>
+                                    </span>
+                                </div>
+                                <h3 class="font-bold text-slate-800 text-sm sm:text-base line-clamp-2 group-hover:text-brand-600 transition-colors">
+                                    ${product.name}
+                                </h3>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-lg font-extrabold text-slate-900">৳ ${product.price.toLocaleString()}</span>
+                                    <span class="block text-xs text-slate-400 line-through">৳ ${product.oldPrice.toLocaleString()}</span>
+                                </div>
+                                <button 
+                                    onclick="addToCart(${product.id})"
+                                    class="px-3.5 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5 active:scale-95"
+                                >
+                                    <i data-lucide="plus" class="w-4 h-4"></i> কার্টে যোগ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 5. SHOPPING CART LOGIC
+        // ==========================================
+        function saveCart() {
+            localStorage.setItem('bazacom_cart', JSON.stringify(state.cart));
+            updateCartUI();
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = state.cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                state.cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    qty: 1
+                });
+            }
+
+            saveCart();
+            showToast(`"${product.name}" কার্টে যোগ হয়েছে!`);
+        }
+
+        function updateQuantity(productId, delta) {
+            const itemIndex = state.cart.findIndex(item => item.id === productId);
+            if (itemIndex === -1) return;
+
+            state.cart[itemIndex].qty += delta;
+            if (state.cart[itemIndex].qty <= 0) {
+                state.cart.splice(itemIndex, 1);
+            }
+            saveCart();
+        }
+
+        function removeFromCart(productId) {
+            state.cart = state.cart.filter(item => item.id !== productId);
+            saveCart();
+        }
+
+        function getCartTotals() {
+            const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            // Free delivery if subtotal >= 2000 BDT
+            const delivery = subtotal === 0 ? 0 : (subtotal >= 2000 ? 0 : 60);
+            const grandTotal = subtotal + delivery;
+            return { totalItems, subtotal, delivery, grandTotal };
+        }
+
+        function updateCartUI() {
+            const { totalItems, subtotal, delivery, grandTotal } = getCartTotals();
+
+            document.getElementById('headerCartCount').textContent = totalItems;
+            document.getElementById('drawerCartCount').textContent = `${totalItems} টি পণ্য`;
+
+            const container = document.getElementById('cartItemsContainer');
+            const footer = document.getElementById('cartFooter');
+
+            if (state.cart.length === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+                            <i data-lucide="shopping-cart" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800">আপনার কার্ট এখন খালি!</h4>
+                        <p class="text-xs text-slate-500 mt-1 max-w-xs">পছন্দের পণ্যগুলো কার্টে যোগ করে সহজেই অর্ডার করুন।</p>
+                        <button onclick="toggleCart(false)" class="mt-5 px-5 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-bold hover:bg-brand-700">
+                            কেনাকাটা শুরু করুন
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            footer.classList.remove('hidden');
+
+            container.innerHTML = state.cart.map(item => `
+                <div class="flex items-center gap-3.5 p-3 rounded-2xl border border-slate-200 bg-white">
+                    <img 
+                        src="${item.image}" 
+                        alt="${item.name}" 
+                        onerror="this.src='https://placehold.co/100x100/f1f5f9/475569?text=BAZA'"
+                        class="w-16 h-16 rounded-xl object-cover shrink-0 bg-slate-100"
+                    >
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-xs sm:text-sm font-bold text-slate-800 truncate">${item.name}</h4>
+                        <p class="text-xs font-extrabold text-brand-600 mt-0.5">৳ ${(item.price * item.qty).toLocaleString()}</p>
+                        
+                        <div class="flex items-center gap-2 mt-2">
+                            <button onclick="updateQuantity(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 font-bold">-</button>
+                            <span class="text-xs font-bold w-6 text-center">${item.qty}</span>
+                            <button onclick="updateQuantity(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 font-bold">+</button>
+                        </div>
+                    </div>
+                    <button onclick="removeFromCart(${item.id})" class="p-2 text-slate-400 hover:text-red-500 transition-colors" title="মুছে ফেলুন">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            document.getElementById('cartSubtotal').textContent = `৳ ${subtotal.toLocaleString()}`;
+            document.getElementById('cartDelivery').textContent = delivery === 0 ? 'ফ্রি ডেলিভারি 🎉' : `৳ ${delivery}`;
+            document.getElementById('cartTotal').textContent = `৳ ${grandTotal.toLocaleString()}`;
+
+            lucide.createIcons();
+        }
+
+        function toggleCart(open) {
+            const overlay = document.getElementById('cartOverlay');
+            const drawer = document.getElementById('cartDrawer');
+
+            if (open) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 280);
+            }
+        }
+
+        // ==========================================
+        // 6. CHECKOUT & ORDER SUBMISSION
+        // ==========================================
+        function openCheckoutModal() {
+            if (state.cart.length === 0) return;
+            toggleCart(false);
+            updateCheckoutDelivery();
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function updateCheckoutDelivery() {
+            const { subtotal } = getCartTotals();
+            const city = document.getElementById('custCity').value;
+            const baseCharge = city === 'dhaka' ? 60 : 120;
+            const delivery = subtotal >= 2000 ? 0 : baseCharge;
+            const grandTotal = subtotal + delivery;
+
+            document.getElementById('modalSubtotal').textContent = `৳ ${subtotal.toLocaleString()}`;
+            document.getElementById('modalDelivery').textContent = delivery === 0 ? 'ফ্রি (৳ 0)' : `৳ ${delivery}`;
+            document.getElementById('modalGrandTotal').textContent = `৳ ${grandTotal.toLocaleString()}`;
+        }
+
+        function submitOrder(event) {
+            event.preventDefault();
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            const payment = document.querySelector('input[name="paymentMethod"]:checked').value;
+            const grandTotalText = document.getElementById('modalGrandTotal').textContent;
+            const orderId = 'BAZA-' + Math.floor(100000 + Math.random() * 900000);
+
+            // Populate receipt summary
+            document.getElementById('orderReceiptDetails').innerHTML = `
+                <p><strong>অর্ডার আইডি:</strong> <span class="text-brand-600 font-bold">#${orderId}</span></p>
+                <p><strong>ক্রেতার নাম:</strong> ${name}</p>
+                <p><strong>মোবাইল:</strong> ${phone}</p>
+                <p><strong>ঠিকানা:</strong> ${address}</p>
+                <p><strong>পেমেন্ট:</strong> ${payment}</p>
+                <p><strong>মোট বিল:</strong> <span class="font-bold text-slate-900">${grandTotalText}</span></p>
+            `;
+
+            // Clear cart
+            state.cart = [];
+            saveCart();
+            document.getElementById('checkoutForm').reset();
+            closeCheckoutModal();
+
+            // Show Success Modal
+            const successModal = document.getElementById('successModal');
+            successModal.classList.remove('hidden');
+            successModal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeSuccessModal() {
+            const successModal = document.getElementById('successModal');
+            successModal.classList.add('hidden');
+            successModal.classList.remove('flex');
+        }
+
+        // ==========================================
+        // 7. TOAST NOTIFICATION HELPER
+        // ==========================================
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
